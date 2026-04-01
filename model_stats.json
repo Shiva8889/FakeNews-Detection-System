@@ -1,0 +1,108 @@
+{
+  "accuracy": 99.32,
+  "total_samples": 44898,
+  "train_samples": 35918,
+  "test_samples": 8980,
+  "fake_samples": 23481,
+  "real_samples": 21417,
+  "per_class": [
+    {
+      "label": "Fake",
+      "precision": 0.9947,
+      "recall": 0.9923,
+      "f1": 0.9935,
+      "support": 4696
+    },
+    {
+      "label": "Real",
+      "precision": 0.9916,
+      "recall": 0.9942,
+      "f1": 0.9929,
+      "support": 4284
+    }
+  ],
+  "model": "Logistic Regression",
+  "vectorizer": "TF-IDF (50 000 features, bigrams)",
+  "manual_predictions": [
+    {
+      "index": 1,
+      "prediction": "Fake"
+    },
+    {
+      "index": 2,
+      "prediction": "Fake"
+    },
+    {
+      "index": 3,
+      "prediction": "Fake"
+    },
+    {
+      "index": 4,
+      "prediction": "Fake"
+    },
+    {
+      "index": 5,
+      "prediction": "Fake"
+    },
+    {
+      "index": 6,
+      "prediction": "Fake"
+    },
+    {
+      "index": 7,
+      "prediction": "Fake"
+    },
+    {
+      "index": 8,
+      "prediction": "Fake"
+    },
+    {
+      "index": 9,
+      "prediction": "Fake"
+    },
+    {
+      "index": 10,
+      "prediction": "Fake"
+    },
+    {
+      "index": 11,
+      "prediction": "Real"
+    },
+    {
+      "index": 12,
+      "prediction": "Real"
+    },
+    {
+      "index": 13,
+      "prediction": "Real"
+    },
+    {
+      "index": 14,
+      "prediction": "Real"
+    },
+    {
+      "index": 15,
+      "prediction": "Real"
+    },
+    {
+      "index": 16,
+      "prediction": "Real"
+    },
+    {
+      "index": 17,
+      "prediction": "Real"
+    },
+    {
+      "index": 18,
+      "prediction": "Real"
+    },
+    {
+      "index": 19,
+      "prediction": "Real"
+    },
+    {
+      "index": 20,
+      "prediction": "Real"
+    }
+  ]
+}

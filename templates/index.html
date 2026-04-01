@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI-powered Fake News Detection System — verify news articles instantly using Machine Learning." />
+  <title>Fake News Detection System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ░░ DYNAMIC BACKGROUND ░░ -->
+  <div class="particles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- ░░ HEADER ░░ -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="12" fill="url(#paint0_linear)"/>
+            <path d="M20 10L12 18H28L20 10Z" fill="white"/>
+            <path d="M20 30L28 22H12L20 30Z" fill="white" fill-opacity="0.6"/>
+            <defs>
+              <linearGradient id="paint0_linear" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#818CF8"/>
+                <stop offset="1" stop-color="#6366F1"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">AURA DETECT</h1>
+          <p class="brand-subtitle">Fake News Detection AI</p>
+        </div>
+      </div>
+      <button id="darkModeToggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <span class="toggle-icon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ░░ MAIN ░░ -->
+  <main class="main-content" role="main">
+
+    <!-- Accuracy badge -->
+    <div class="intro-badge" role="note">
+      <span class="badge-dot"></span>
+      TF-IDF + Logistic Regression model · Trained on 44 000+ articles
+    </div>
+
+    <!-- ── Input Card ── -->
+    <section class="card input-card" aria-labelledby="inputHeading">
+      <h2 id="inputHeading" class="card-title">Analyse an Article</h2>
+
+      <!-- Tab Switcher -->
+      <div class="tabs" role="tablist" aria-label="Input method">
+        <button class="tab active" id="tab-text"  role="tab" aria-selected="true"  aria-controls="panel-text"  data-panel="text">
+          <span class="tab-icon">✏️</span> Text
+        </button>
+        <button class="tab"        id="tab-pdf"   role="tab" aria-selected="false" aria-controls="panel-pdf"   data-panel="pdf">
+          <span class="tab-icon">📄</span> PDF
+        </button>
+        <button class="tab"        id="tab-image" role="tab" aria-selected="false" aria-controls="panel-image" data-panel="image">
+          <span class="tab-icon">🖼️</span> Image
+        </button>
+        <button class="tab"        id="tab-csv"   role="tab" aria-selected="false" aria-controls="panel-csv"   data-panel="csv">
+          <span class="tab-icon">📊</span> CSV
+        </button>
+      </div>
+
+      <!-- Panel: Text -->
+      <div class="tab-panel active" id="panel-text" role="tabpanel" aria-labelledby="tab-text">
+        <label for="newsText" class="field-label">Paste your news article below</label>
+        <textarea
+          id="newsText"
+          class="news-textarea"
+          placeholder="Paste the full text of the news article here…"
+          rows="8"
+          aria-required="true"
+          spellcheck="true"
+        ></textarea>
+        <div class="char-count" id="charCount" aria-live="polite">0 characters</div>
+      </div>
+
+      <!-- Panel: PDF -->
+      <div class="tab-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+        <label class="field-label">Upload a PDF document</label>
+        <div class="drop-zone" id="pdfDropZone" tabindex="0" role="button" aria-label="Drop PDF here or click to browse">
+          <div class="drop-zone-content">
+            <div class="drop-icon" aria-hidden="true">📄</div>
+            <p class="drop-title">Drop your PDF here</p>
+            <p class="drop-sub">or <span class="browse-link">browse files</span></p>
+            <p class="drop-hint">Max 16 MB · PDF only</p>
+          </div>
+          <input type="file" id="pdfFile" accept=".pdf" hidden aria-label="Upload PDF" />
+        </div>
+        <div class="file-preview" id="pdfPreview" hidden></div>
+      </div>
+
+      <!-- Panel: Image -->
+      <div class="tab-panel" id="panel-image" role="tabpanel" aria-labelledby="tab-image" hidden>
+        <label class="field-label">Upload an image (JPG / PNG)</label>
+        <div class="drop-zone" id="imageDropZone" tabindex="0" role="button" aria-label="Drop image here or click to browse">
+          <div class="drop-zone-content">
+            <div class="drop-icon" aria-hidden="true">🖼️</div>
+            <p class="drop-title">Drop your image here</p>
+            <p class="drop-sub">or <span class="browse-link">browse files</span></p>
+            <p class="drop-hint">Max 16 MB · JPG &amp; PNG only</p>
+          </div>
+          <input type="file" id="imageFile" accept=".jpg,.jpeg,.png" hidden aria-label="Upload image" />
+        </div>
+        <div class="file-preview" id="imagePreview" hidden></div>
+        <div class="img-thumbnail-wrap" id="imgThumbWrap" hidden>
+          <img id="imgThumbnail" src="" alt="Uploaded image preview" class="img-thumbnail" />
+        </div>
+      </div>
+
+      <!-- Panel: CSV -->
+      <div class="tab-panel" id="panel-csv" role="tabpanel" aria-labelledby="tab-csv" hidden>
+        <label class="field-label">Upload a CSV file (batch analysis)</label>
+        <div class="drop-zone" id="csvDropZone" tabindex="0" role="button" aria-label="Drop CSV here or click to browse">
+          <div class="drop-zone-content">
+            <div class="drop-icon" aria-hidden="true">📊</div>
+            <p class="drop-title">Drop your CSV here</p>
+            <p class="drop-sub">or <span class="browse-link">browse files</span></p>
+            <p class="drop-hint">Max 16 MB · CSV only · Up to 500 rows</p>
+          </div>
+          <input type="file" id="csvFile" accept=".csv" hidden aria-label="Upload CSV" />
+        </div>
+        <div class="file-preview" id="csvPreview" hidden></div>
+        <div class="csv-hint-box" role="note">
+          <strong>Expected columns:</strong> <code>title</code>, <code>text</code>, <code>content</code>, or <code>article</code>.<br />
+          Optional <code>label</code> column (0 = Fake, 1 = Real) enables accuracy scoring.
+        </div>
+      </div>
+
+      <!-- Analyse Button -->
+      <button id="analyseBtn" class="btn-analyse" aria-label="Analyse news article">
+        <span class="btn-text">
+          <span class="btn-icon" aria-hidden="true">🔍</span>
+          Check News
+        </span>
+        <span class="btn-spinner" hidden aria-hidden="true">
+          <span class="spinner"></span>
+          Analysing…
+        </span>
+      </button>
+
+      <!-- Inline error -->
+      <div class="inline-error" id="inlineError" role="alert" aria-live="assertive" hidden></div>
+    </section>
+
+    <!-- ── Batch Result Card (CSV) ── -->
+    <section class="card batch-card" id="batchCard" aria-live="polite" hidden>
+      <h2 class="card-title">📊 Batch Analysis Results</h2>
+
+      <!-- Summary row -->
+      <div class="batch-summary" id="batchSummary">
+        <div class="stat-pill total">
+          <span class="stat-value" id="statTotal">—</span>
+          <span class="stat-label">Total Rows</span>
+        </div>
+        <div class="stat-pill real">
+          <span class="stat-value" id="statReal">—</span>
+          <span class="stat-label">Real ✅</span>
+        </div>
+        <div class="stat-pill fake">
+          <span class="stat-value" id="statFake">—</span>
+          <span class="stat-label">Fake ❌</span>
+        </div>
+        <div class="stat-pill accuracy" id="statAccuracyPill" hidden>
+          <span class="stat-value" id="statAccuracy">—</span>
+          <span class="stat-label">Accuracy</span>
+        </div>
+      </div>
+
+      <!-- Export button -->
+      <div class="batch-toolbar">
+        <button class="btn-export" id="exportCsvBtn" aria-label="Export results as CSV">
+          ⬇ Export Results CSV
+        </button>
+      </div>
+
+      <!-- Results table -->
+      <div class="batch-table-wrap" role="region" aria-label="Batch prediction results" tabindex="0">
+        <table class="batch-table" id="batchTable">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Snippet</th>
+              <th scope="col">Prediction</th>
+              <th scope="col">Confidence</th>
+            </tr>
+          </thead>
+          <tbody id="batchtbody"></tbody>
+        </table>
+      </div>
+
+      <button class="btn-reset" id="batchResetBtn" aria-label="Analyse another file">
+        ↩ Analyse another file
+      </button>
+    </section>
+
+    <!-- ── Result Card ── -->
+    <section class="card result-card" id="resultCard" aria-live="polite" hidden>
+      <div class="result-header">
+        <div class="result-verdict" id="resultVerdict" role="status"></div>
+      </div>
+
+      <!-- Confidence bar -->
+      <div class="confidence-section">
+        <div class="confidence-label-row">
+          <span class="conf-label">Confidence</span>
+          <span class="conf-value" id="confValue">—</span>
+        </div>
+        <div class="confidence-bar-bg" role="progressbar" id="confBarBg" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Confidence score">
+          <div class="confidence-bar-fill" id="confBarFill"></div>
+        </div>
+      </div>
+
+      <!-- Extracted text preview -->
+      <details class="text-preview-details" id="textPreviewDetails" hidden>
+        <summary class="text-preview-summary">Extracted text preview</summary>
+        <pre class="extracted-text" id="extractedText"></pre>
+      </details>
+
+      <!-- Analyse another -->
+      <button class="btn-reset" id="resetBtn" aria-label="Analyse another article">
+        ↩ Analyse another article
+      </button>
+    </section>
+
+    <!-- ── Model Stats Card ── -->
+    <section class="card stats-card" id="statsCard" hidden aria-labelledby="statsHeading">
+      <h2 id="statsHeading" class="card-title">🧠 Model Performance</h2>
+
+      <!-- Top accuracy hero -->
+      <div class="stats-hero">
+        <div class="acc-ring-wrap" aria-label="Model accuracy">
+          <svg class="acc-ring" viewBox="0 0 56 56" aria-hidden="true">
+            <circle class="acc-ring-bg" cx="28" cy="28" r="24" />
+            <circle class="acc-ring-fill" id="accRingFill" cx="28" cy="28" r="24"
+              stroke-dasharray="150.80" stroke-dashoffset="150.80" />
+          </svg>
+          <div class="acc-ring-label">
+            <span class="acc-pct" id="accPct">—</span>
+            <span class="acc-sub">Accuracy</span>
+          </div>
+        </div>
+        <div class="stats-meta">
+          <div class="meta-row"><span class="meta-key">Model</span><span class="meta-val" id="metaModel">—</span></div>
+          <div class="meta-row"><span class="meta-key">Vectorizer</span><span class="meta-val" id="metaVec">—</span></div>
+          <div class="meta-row"><span class="meta-key">Total Samples</span><span class="meta-val" id="metaTotal">—</span></div>
+          <div class="meta-row"><span class="meta-key">Train / Test</span><span class="meta-val" id="metaSplit">—</span></div>
+          <div class="meta-row"><span class="meta-key">Fake Articles</span><span class="meta-val fake-val" id="metaFake">—</span></div>
+          <div class="meta-row"><span class="meta-key">Real Articles</span><span class="meta-val real-val" id="metaReal">—</span></div>
+        </div>
+      </div>
+
+      <!-- Classification report table -->
+      <h3 class="stats-sub-title">Classification Report</h3>
+      <div class="report-table-wrap" role="region" aria-label="Classification report">
+        <table class="report-table" id="reportTable">
+          <thead>
+            <tr>
+              <th scope="col">Class</th>
+              <th scope="col">Precision</th>
+              <th scope="col">Recall</th>
+              <th scope="col">F1-Score</th>
+              <th scope="col">Support</th>
+            </tr>
+          </thead>
+          <tbody id="reportTbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Manual testing predictions -->
+      <details class="manual-details" id="manualDetails" hidden>
+        <summary class="manual-summary">📋 Manual Testing Predictions (<span id="manualCount">0</span> samples)</summary>
+        <div class="manual-grid" id="manualGrid"></div>
+      </details>
+    </section>
+
+  </main>
+
+  <!-- ░░ FOOTER ░░ -->
+  <footer class="site-footer" role="contentinfo">
+    <p>Fake News Detection System &mdash; ML-powered · TF-IDF + Logistic Regression</p>
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

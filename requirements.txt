@@ -1,0 +1,22 @@
+# Fake News Detection System — Python dependencies
+# Install with: pip install -r requirements.txt
+
+# Web framework
+flask>=2.3,<4.0
+werkzeug>=2.3,<4.0
+
+# ML libraries
+scikit-learn>=1.3
+numpy>=1.24
+pandas>=2.0
+
+# PDF extraction (both are tried; pdfplumber is preferred)
+pdfplumber>=0.10
+PyPDF2>=3.0
+
+# OCR
+pytesseract>=0.3.10
+Pillow>=10.0
+
+# Optional: faster serialisation
+# joblib is already included with scikit-learn
