@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="AI-powered Fake News Detection System — verify news articles instantly using Machine Learning." />
-  <title>Fake News Detection System</title>
+  <meta name="description" content="News Detector — verify news articles instantly using Machine Learning." />
+  <title>News Detector</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -39,13 +39,23 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1 class="brand-title">AURA DETECT</h1>
+          <h1 class="brand-title">NEWS DETECTOR</h1>
           <p class="brand-subtitle">Fake News Detection AI</p>
         </div>
       </div>
-      <button id="darkModeToggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
-        <span class="toggle-icon">🌙</span>
-      </button>
+      <div class="header-actions">
+        <a href="{{ url_for('auth.profile') }}" class="nav-link" title="View your profile and history">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+        <form method="POST" action="{{ url_for('auth.logout') }}" style="display: inline;">
+          <button type="submit" class="nav-link logout-btn" title="Logout">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </form>
+        <button id="darkModeToggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <span class="toggle-icon">🌙</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -295,7 +305,7 @@
 
   <!-- ░░ FOOTER ░░ -->
   <footer class="site-footer" role="contentinfo">
-    <p>Fake News Detection System &mdash; ML-powered · TF-IDF + Logistic Regression</p>
+    <p>News Detector &mdash; ML-powered · TF-IDF + Logistic Regression</p>
   </footer>
 
   <script src="/static/script.js"></script>

@@ -1,11 +1,3 @@
-"""
-utils/pdf_reader.py
-===================
-Extracts plain text from PDF files.
-Primary backend : pdfplumber  (better layout handling)
-Fallback backend: PyPDF2      (widely available)
-"""
-
 import os
 import logging
 
@@ -13,24 +5,6 @@ logger = logging.getLogger(__name__)
 
 
 def extract_text_from_pdf(file_path: str) -> str:
-    """
-    Try pdfplumber first; fall back to PyPDF2 if unavailable or fails.
-
-    Parameters
-    ----------
-    file_path : str
-        Absolute path to the PDF file on disk.
-
-    Returns
-    -------
-    str
-        Extracted text, or empty string on failure.
-
-    Raises
-    ------
-    ValueError
-        If the file does not exist or has zero extractable text.
-    """
     if not os.path.exists(file_path):
         raise ValueError(f"PDF not found: {file_path}")
 
@@ -48,13 +22,10 @@ def extract_text_from_pdf(file_path: str) -> str:
     )
 
 
-# ──────────────────────────────────────────────
-# Internal helpers
-# ──────────────────────────────────────────────
-
 def _try_pdfplumber(file_path: str) -> str:
     try:
-        import pdfplumber  # type: ignore
+        import pdfplumber
+
         pages_text = []
         with pdfplumber.open(file_path) as pdf:
             for page in pdf.pages:
@@ -75,7 +46,8 @@ def _try_pdfplumber(file_path: str) -> str:
 
 def _try_pypdf2(file_path: str) -> str:
     try:
-        import PyPDF2  # type: ignore
+        import PyPDF2
+
         pages_text = []
         with open(file_path, "rb") as fh:
             reader = PyPDF2.PdfReader(fh)

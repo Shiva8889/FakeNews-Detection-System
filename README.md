@@ -1,98 +1,115 @@
-# 🕵️ Fake News Detection System
+# News Detector
 
-[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![Flask](https://img.shields.io/badge/flask-2.0+-green.svg)](https://flask.palletsprojects.com/)
-[![Scikit-Learn](https://img.shields.io/badge/sklearn-latest-orange.svg)](https://scikit-learn.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+AI-powered fake news detection system using TF-IDF vectorization and Logistic Regression.
 
-An end-to-end Machine Learning web application that classifies news articles as **Fake** or **Real** using TF-IDF vectorization and Logistic Regression.
+## Features
 
----
+- User authentication with registration and login
+- Multi-format input: text, PDF, images (OCR), and CSV batch processing
+- Prediction history tracking per user
+- Real-time confidence scores
+- Dark/light mode interface
+- File-based logging with rotation
+- 99.32% model accuracy on 44,000+ articles
 
-## 📂 Project Structure
+## Project Structure
 
-```bash
-fake-news-detection/
-├── datasets/             # Local storage for CSV datasets
-├── static/               # CSS and JS (Styling & Frontend logic)
-├── templates/            # HTML templates (Flask)
-├── utils/                # Helper modules (Preprocess, OCR, PDF reader)
-├── uploads/              # Temporary storage for file processing
-├── app.py                # Main Flask server
-├── train_model.py        # Model training and evaluation script
-├── model.pkl             # Trained Logistic Regression model
-├── vectorizer.pkl        # Fitted TF-IDF Vectorizer
-├── requirements.txt      # Project dependencies
-└── README.md             # Documentation
+```
+├── app.py                  # Flask entry point
+├── requirements.txt        # Python dependencies
+├── src/                    # Application source code
+│   ├── auth.py             # Authentication routes
+│   ├── models.py           # Database models
+│   └── utils/              # Text processing, PDF reader, OCR, CSV parser
+├── ml/                     # Machine learning
+│   ├── train_model.py      # Model training script
+│   ├── model.pkl           # Trained Logistic Regression model
+│   ├── vectorizer.pkl      # TF-IDF vectorizer
+│   └── model_stats.json    # Training metrics
+├── web/                    # Frontend
+│   ├── static/             # CSS and JavaScript
+│   └── templates/          # HTML templates
+├── instance/               # SQLite database
+├── logs/                   # Application logs
+├── uploads/                # Temporary file uploads
+└── datasets/               # Training datasets
 ```
 
----
+## Installation
 
-## 🚀 Key Features
+### 1. Install dependencies
 
-- **Multi-format Support**: Classify raw text, uploaded PDFs, or Image files (via OCR).
-- **Batch Processing**: Upload a CSV file to classify multiple articles at once.
-- **Dynamic UI**: Responsive dark/light mode with glassmorphism and real-time previews.
-- **Transparency**: Provides prediction confidence scores and extracted text snippets.
-- **Modular Design**: Separate preprocessing and utility logic for scalability.
-
----
-
-## 🛠️ Installation & Setup
-
-### 1. Clone the repository
-```bash
-git clone https://github.com/Shiva8889/Fake_News_Detection.git
-cd Fake_News_Detection
-```
-
-### 2. Install dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. (Optional) Tesseract OCR Setup
-For image classification, ensure [Tesseract OCR](https://github.com/UB-Mannheim/tesseract/wiki) is installed on your system and its path is added to your environment variables.
+### 2. Tesseract OCR (optional)
 
-### 4. Training the Model
-If you need to retrain the model with fresh data:
-- Place `Fake.csv` and `True.csv` in the `datasets/` folder.
-- Run the training script:
+Required for image-based news detection. Download from [UB-Mannheim Tesseract](https://github.com/UB-Mannheim/tesseract/wiki) and add to your system PATH.
+
+### 3. Train the model (optional)
+
+Pre-trained model files are included. To retrain:
+
 ```bash
-python train_model.py
+python ml/train_model.py
 ```
 
----
+## Usage
 
-## 💻 Usage
+### Start the server
 
-### Starting the Server
 ```bash
 python app.py
 ```
+
 Visit `http://localhost:5000` in your browser.
 
 ### API Endpoints
-- **POST `/predict`**: JSON `{ "text": "..." }` or multipart-form with a file (PDF/Img/CSV).
-- **GET `/health`**: Check system status.
-- **GET `/model-stats`**: View training accuracy and performance metrics.
 
----
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/auth/register` | Register a new user |
+| POST | `/auth/login` | User login |
+| POST | `/auth/logout` | User logout |
+| GET | `/auth/profile` | User profile and prediction history |
+| POST | `/predict` | Classify text or upload a file |
+| POST | `/predict-csv` | Batch classify CSV articles |
+| GET | `/health` | System health check |
+| GET | `/model-stats` | Model performance metrics |
 
-## 🧪 Technologies behind the scenes
+### Predict Endpoint
 
-- **NLP**: NLTK for text preprocessing (tokenization, regex cleaning).
-- **ML**: Scikit-Learn TF-IDF Vectorizer + Logistic Regression.
-- **Extraction**: `pdfplumber` for PDF parsing, `pytesseract` for OCR.
-- **Backend**: Flask (Python).
-- **Frontend**: Vanilla JS, CSS3 (Glassmorphism), HTML5.
+**Text input:**
+```json
+POST /predict
+{ "text": "Your news article text here..." }
+```
 
----
+**File upload:**
+```
+POST /predict
+Content-Type: multipart/form-data
+file: <PDF, JPG, PNG, or CSV>
+```
 
-## 📄 License
+**Response:**
+```json
+{
+  "prediction": "Fake",
+  "confidence": 0.94,
+  "extracted_text": "..."
+}
+```
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+## Tech Stack
 
-## ✨ Contributors
+- **Backend:** Flask, Flask-Login, Flask-SQLAlchemy
+- **ML:** scikit-learn (TF-IDF + Logistic Regression)
+- **Database:** SQLite
+- **Frontend:** Vanilla HTML5, CSS3, JavaScript
+- **Document Processing:** pdfplumber, PyPDF2, pytesseract, Pillow
 
-- **Shiva** ([@Shiva8889](https://github.com/Shiva8889))
+## License
+
+MIT

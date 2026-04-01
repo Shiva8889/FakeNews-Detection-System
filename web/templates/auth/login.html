@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Login to News Detector." />
+  <title>Login — News Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --clr-bg: #080a0f;
+      --clr-surface: rgba(17, 24, 39, 0.6);
+      --clr-surface-hov: rgba(31, 41, 55, 0.8);
+      --clr-border: rgba(255, 255, 255, 0.08);
+      --clr-border-hov: rgba(99, 102, 241, 0.4);
+      --clr-accent: #818cf8;
+      --clr-accent-dark: #6366f1;
+      --clr-accent-glow: rgba(99, 102, 241, 0.25);
+      --clr-text: #f9fafb;
+      --clr-text-muted: #9ca3af;
+      --clr-text-sub: #6b7280;
+      --clr-error: #f43f5e;
+      --clr-error-bg: rgba(244, 63, 94, 0.1);
+      --clr-error-border: rgba(244, 63, 94, 0.3);
+      --clr-success: #10b981;
+      --clr-success-bg: rgba(16, 185, 129, 0.1);
+      --clr-success-border: rgba(16, 185, 129, 0.3);
+      --clr-info: #3b82f6;
+      --clr-info-bg: rgba(59, 130, 246, 0.1);
+      --clr-info-border: rgba(59, 130, 246, 0.3);
+      --r-sm: 10px;
+      --r-md: 16px;
+      --r-lg: 24px;
+      --r-xl: 32px;
+      --tr-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+      --tr-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      --font: 'Outfit', 'Inter', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--clr-text);
+      background-color: var(--clr-bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 100% 100%, rgba(192, 132, 252, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, #080a0f 0%, #080a0f 100%);
+      z-index: -1;
+    }
+
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .particles span {
+      position: absolute;
+      display: block;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: var(--clr-accent);
+      filter: blur(1px);
+      opacity: 0;
+      animation: float-up 12s linear infinite;
+    }
+
+    @keyframes float-up {
+      0%   { bottom: -10%;  opacity: 0;    transform: translateY(0) scale(1); }
+      20%  {                opacity: 0.4;                                     }
+      80%  {                opacity: 0.2;                                     }
+      100% { bottom: 110%;  opacity: 0;    transform: translateY(-20px) scale(1.5); }
+    }
+
+    .auth-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      padding: 1.5rem;
+    }
+
+    .auth-card {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--r-xl);
+      padding: 2.5rem;
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      box-shadow:
+        0 20px 50px rgba(0,0,0,0.3),
+        0 1px 1px rgba(255,255,255,0.05) inset;
+      animation: slide-in 0.6s cubic-bezier(.4,0,.2,1) both;
+    }
+
+    @keyframes slide-in {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .auth-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      pointer-events: none;
+    }
+
+    .auth-brand {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .auth-brand h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #a5b4fc 0%, #818cf8 50%, #6366f1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.02em;
+    }
+
+    .auth-brand p {
+      font-size: 0.85rem;
+      color: var(--clr-text-muted);
+      margin-top: 0.3rem;
+    }
+
+    .auth-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--clr-text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      background: rgba(0,0,0,0.25);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--r-md);
+      color: var(--clr-text);
+      font-family: var(--font);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color var(--tr-base), box-shadow var(--tr-base);
+    }
+
+    .form-input:focus {
+      border-color: var(--clr-accent);
+      box-shadow: 0 0 0 3px var(--clr-accent-glow);
+    }
+
+    .form-input::placeholder {
+      color: var(--clr-text-sub);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 0.9rem 1.5rem;
+      border: none;
+      border-radius: var(--r-md);
+      background: linear-gradient(135deg, var(--clr-accent) 0%, var(--clr-accent-dark) 100%);
+      color: #fff;
+      font-family: var(--font);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--tr-base);
+      box-shadow: 0 10px 25px -5px var(--clr-accent-glow);
+      margin-top: 0.5rem;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px -10px var(--clr-accent-glow);
+      filter: brightness(1.1);
+    }
+
+    .auth-footer {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.88rem;
+      color: var(--clr-text-muted);
+    }
+
+    .auth-footer a {
+      color: var(--clr-accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .auth-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .flash-messages {
+      margin-bottom: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .flash-msg {
+      padding: 0.7rem 1rem;
+      border-radius: var(--r-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .flash-msg.error {
+      background: var(--clr-error-bg);
+      border: 1px solid var(--clr-error-border);
+      color: #fca5a5;
+    }
+
+    .flash-msg.success {
+      background: var(--clr-success-bg);
+      border: 1px solid var(--clr-success-border);
+      color: #6ee7b7;
+    }
+
+    .flash-msg.info {
+      background: var(--clr-info-bg);
+      border: 1px solid var(--clr-info-border);
+      color: #93c5fd;
+    }
+
+    @media (max-width: 480px) {
+      .auth-card { padding: 1.5rem; }
+      .auth-brand h1 { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="particles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <h1>NEWS DETECTOR</h1>
+        <p>Fake News Detection AI</p>
+      </div>
+
+      <h2 class="auth-title">Sign In</h2>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-messages">
+            {% for category, message in messages %}
+              <div class="flash-msg {{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST" action="{{ url_for('auth.login') }}">
+        <div class="form-group">
+          <label class="form-label" for="username">Username</label>
+          <input
+            class="form-input"
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter your username"
+            required
+            autocomplete="username"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input
+            class="form-input"
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+            autocomplete="current-password"
+          />
+        </div>
+
+        <button type="submit" class="btn-submit">Sign In</button>
+      </form>
+
+      <div class="auth-footer">
+        Don't have an account? <a href="{{ url_for('auth.register') }}">Create one</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

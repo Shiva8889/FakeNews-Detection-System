@@ -1,55 +1,35 @@
-# Python
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-share/python-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
 
-# Environments
 .env
-.venv
-env/
+.env.*
+.venv/
 venv/
 ENV/
-env.bak/
-venv.bak/
 
-# ML models (Optional: remove if you want them tracked)
-# model.pkl
-# vectorizer.pkl
+ml/model.pkl
+ml/vectorizer.pkl
+ml/model_stats.json
 
-# Datasets (Large CSVs)
 datasets/*.csv
+!datasets/README.md
 !datasets/manual_testing.csv
 
-# Uploads
 uploads/*
 !uploads/.gitkeep
 
-# IDEs
+logs/*
+!logs/.gitkeep
+
+instance/
+
 .vscode/
 .idea/
 .DS_Store
+Thumbs.db
 
-# Instance path
-instance/
-
-# Flask
 .flaskenv
+.ruff_cache/

@@ -3,7 +3,12 @@
 
 # Web framework
 flask>=2.3,<4.0
+flask-login>=0.6.3
+flask-sqlalchemy>=3.1.1
 werkzeug>=2.3,<4.0
+
+# Authentication
+bcrypt>=4.1.2
 
 # ML libraries
 scikit-learn>=1.3
